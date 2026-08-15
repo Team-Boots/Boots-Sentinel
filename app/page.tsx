@@ -37,10 +37,10 @@ export default function Page() {
         <section className={SECTION}>
           <h2 className={LABEL}>The problem</h2>
           <p className={ITEM}>
-            Bench work gets recorded twice: once by hand, once into a form. Every
-            transcription is an opportunity for error, and in a GLP environment
-            correcting one is not an edit. It is a documented change, a reason
-            for change, and a review.
+            Bench work gets recorded twice: once by hand, once into a database.
+            Every transcription is an opportunity for error, and in a GLP
+            environment correcting one is not an edit. It is a documented
+            change, a reason for change, and a review.
           </p>
           <p className={ITEM}>
             Protocol deviations — a blood draw outside its window, a formulation
