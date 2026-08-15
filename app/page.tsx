@@ -22,6 +22,22 @@ export default function Page() {
         <span className="font-label text-[13px] tracking-[0.25em] uppercase">
           Boots Sentinel
         </span>
+
+        {/* Honest status, not a fake liveness light: the pulse is labelled
+            with what it actually means. Remove this whole span to kill the
+            page's only animation. */}
+        {/* Hidden entirely below sm rather than dropping just the label: an
+            unlabelled pulsing dot reads as a liveness indicator, which is the
+            one thing this must not imply. Label and dot travel together. */}
+        <span className="ml-auto hidden items-center gap-2.5 sm:flex">
+          <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
+            <span className="capture-pulse absolute inline-flex size-full rounded-full bg-accent" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-accent" />
+          </span>
+          <span className="font-label text-[10px] tracking-[0.2em] text-muted uppercase">
+            In development
+          </span>
+        </span>
       </header>
 
       <main>

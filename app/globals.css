@@ -10,6 +10,8 @@
   --color-accent: #ebba7f;
   --color-hairline: rgba(235, 186, 127, 0.3);
   --color-navy-mark: #0d233b;
+  /* Graph-paper rule. Faint enough to read as texture, never as a table. */
+  --color-grid: rgba(244, 241, 232, 0.045);
 
   --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
@@ -19,18 +21,39 @@
 @layer base {
   html {
     color-scheme: dark;
+    background-color: var(--color-bg);
+  }
+
+  /* Backdrop lives on a fixed pseudo-element rather than
+     `background-attachment: fixed`, which iOS Safari does not honour and
+     which repaints the whole layer on every scroll frame. This paints once. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    /* Grid first so it sits above the glow; 88px matches the section
+       rhythm, so the ruling lines up with the layout rather than fighting it. */
+    background-image:
+      repeating-linear-gradient(
+        to right,
+        var(--color-grid) 0 1px,
+        transparent 1px 88px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        var(--color-grid) 0 1px,
+        transparent 1px 88px
+      ),
+      radial-gradient(
+        ellipse 90% 50% at 50% 0%,
+        var(--color-bg-raised) 0%,
+        transparent 70%
+      );
   }
 
   body {
-    background-color: var(--color-bg);
-    /* Single glow, center-top. Fixed so it does not tile down a long page. */
-    background-image: radial-gradient(
-      ellipse 90% 50% at 50% 0%,
-      var(--color-bg-raised) 0%,
-      transparent 70%
-    );
-    background-repeat: no-repeat;
-    background-attachment: fixed;
     color: var(--color-ink);
     font-family: var(--font-body);
     font-size: 16px;
@@ -48,5 +71,40 @@
   ::selection {
     background-color: var(--color-accent);
     color: var(--color-bg);
+  }
+}
+
+/* The page's only motion. A slow acquisition pulse on the development
+   indicator — one element, 3.2s, decorative. Deliberately not a particle
+   field or a molecule orbit: this page is read by grant reviewers and Study
+   Directors, and startup-landing-page motion reads as vapour to them. */
+.capture-pulse {
+  animation: capture-pulse 3.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes capture-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75%,
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Vestibular disorders are not an edge case. Honour the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  .capture-pulse {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

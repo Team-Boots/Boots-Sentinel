@@ -55,6 +55,23 @@ page reads as an error.
 provider that flipped light/dark on the bare `d` key. Removed in the first
 commit along with `next-themes`.
 
+**Graph-paper grid, and exactly one animation.** The backdrop is an 88px
+grid — matching the section rhythm, so the ruling aligns with the layout —
+painted on a fixed `body::before` rather than via `background-attachment:
+fixed`, which iOS Safari does not honour and which repaints on every scroll
+frame.
+
+The page has one moving element: a 3.2s pulse on the masthead development
+indicator. It is deliberately not a particle field, molecule orbit, or DNA
+helix — that vocabulary reads as a startup landing page to grant reviewers and
+Study Directors, which is the exact failure mode the PRD's "explicit non-goal:
+looking finished" is guarding against. The pulse is paired with an
+"IN DEVELOPMENT" label so it means something honest rather than implying a live
+system on a page about data integrity; label and dot are hidden together below
+`sm` so an unlabelled dot never appears alone. `prefers-reduced-motion: reduce`
+disables it, verified in the compiled CSS. Delete the indicator span in
+`app/page.tsx` to remove all page motion.
+
 **`<img>` over `next/image`** for the masthead mark: 14 KB static PNG at 48px,
 and `next/image` would ship client JS and bill an image-optimization unit for
 no measurable gain. The lint rule is disabled on that one line with the reason
