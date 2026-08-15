@@ -93,6 +93,28 @@ laboratory vocabulary, and `TAM` plus `market size` already cover the
 market-sizing risk. Any term added must survive the same question — would it
 fire on legitimate lab copy?
 
+## SEO — what is and is not done
+
+Done: `robots.txt` and `sitemap.xml` via App Router file conventions, canonical
+tag, OpenGraph with an absolute image URL, Twitter card, semantic heading
+order, and `Organization` + `WebSite` JSON-LD in `app/layout.tsx`.
+
+The structured data exists for entity resolution, not decoration: it tells a
+search engine that Boots Sentinel and Boots On The Ground AI are one
+organisation, so a program officer searching either name reaches the same
+place. Locality and region only — the registered address is a residence and
+does not belong in a machine-readable public record.
+
+**Lighthouse SEO 100 is not a ranking claim.** It measures crawlability
+hygiene — that Google *can* read the page. Branded queries ("Boots Sentinel")
+will resolve here once indexed. Competitive queries ("GLP data capture") will
+not, and cannot without content depth this phase deliberately does not have.
+Do not let anyone read the 100 as more than it is.
+
+Not done, and needs Damara's accounts: Google Search Console and Bing
+Webmaster Tools verification plus sitemap submission. That is what converts
+"indexable" into "indexed", and it is the highest-value remaining SEO action.
+
 ## Follow-ups (not this phase)
 
 1. Re-measure Lighthouse **performance** against the live CDN.

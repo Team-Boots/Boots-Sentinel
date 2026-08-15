@@ -1,4 +1,7 @@
-const SECTION = "mt-12 border-t border-hairline pt-12 md:mt-[88px] md:pt-[88px]"
+// Asymmetric on purpose: more space above the rule than below it, so the
+// hairline reads as introducing the section beneath rather than floating in
+// the gap between two. Both values stay tied to the 88px backdrop grid.
+const SECTION = "mt-12 border-t border-hairline pt-8 md:mt-[88px] md:pt-[44px]"
 const LABEL =
   "font-label text-[12px] tracking-[0.25em] text-accent uppercase"
 const ITEM = "mt-7 first:mt-8"
@@ -146,7 +149,7 @@ export default function Page() {
         </section>
       </main>
 
-      <footer className="mt-12 border-t border-hairline pt-8 text-[14px] text-muted md:mt-[88px]">
+      <footer className="mt-12 border-t border-hairline pt-8 text-[14px] text-muted md:mt-[88px] md:pt-[44px]">
         <p>
           Boots Sentinel · A Boots On The Ground AI initiative ·{" "}
           <a
