@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
 import { Cormorant_Garamond, DM_Sans, JetBrains_Mono } from "next/font/google"
 
+import { SITE_URL } from "@/lib/site"
+
 import "./globals.css"
 
 const fontDisplay = Cormorant_Garamond({
@@ -21,7 +23,6 @@ const fontLabel = JetBrains_Mono({
   display: "swap",
 })
 
-const SITE_URL = "https://www.bootssentinel.ai"
 const TITLE = "Boots Sentinel — research execution for GLP preclinical studies"
 const DESCRIPTION =
   "An AI-native research execution platform for GLP preclinical studies. " +
