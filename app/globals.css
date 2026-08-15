@@ -1,1 +1,52 @@
 @import "tailwindcss";
+
+/* Palette reconciled against the logo mark: the accent is sampled from the
+   gold dot (#EBBA7F), not chosen independently. One gold on the page. */
+@theme {
+  --color-bg: #0c1424;
+  --color-bg-raised: #182848;
+  --color-ink: #f4f1e8;
+  --color-muted: #8c96a8;
+  --color-accent: #ebba7f;
+  --color-hairline: rgba(235, 186, 127, 0.3);
+  --color-navy-mark: #0d233b;
+
+  --font-display: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    /* Single glow, center-top. Fixed so it does not tile down a long page. */
+    background-image: radial-gradient(
+      ellipse 90% 50% at 50% 0%,
+      var(--color-bg-raised) 0%,
+      transparent 70%
+    );
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Keyboard focus must stay visible against the dark field. */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+  }
+}
