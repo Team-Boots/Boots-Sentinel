@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
+import { CtaButton } from "@/components/CtaButton"
 import {
   buildMailto,
   CONTACT_EMAIL,
@@ -63,17 +65,8 @@ const PARTNER_HREF = buildMailto("Boots Sentinel — partner introduction", [
 
 const LABEL = "font-label text-[12px] tracking-[0.25em] text-accent uppercase"
 
-/**
- * Transparent until hover, then the fill inverts. `duration-150` rather than
- * something slower: this is the only thing on the page that responds to a
- * pointer, and a laggy primary control reads as a broken one.
- */
-const BUTTON =
-  "inline-flex items-center justify-center border border-accent px-6 py-3 " +
-  "font-label text-[13px] tracking-[0.22em] text-accent uppercase " +
-  "transition-colors duration-150 hover:bg-accent hover:text-bg"
-
 function Channel({
+  id,
   label,
   heading,
   body,
@@ -81,6 +74,7 @@ function Channel({
   ctaHref,
   className,
 }: {
+  id: string
   label: string
   heading: string
   body: string
@@ -89,7 +83,9 @@ function Channel({
   className: string
 }) {
   return (
-    <section className={`flex flex-col ${className}`}>
+    // `scroll-mt-16` so a deep link from the credibility page lands with the
+    // column heading clear of the viewport edge rather than jammed against it.
+    <section id={id} className={`flex scroll-mt-16 flex-col ${className}`}>
       <h2 className={LABEL}>{label}</h2>
       <p className="mt-6 font-display text-[30px] leading-[1.15] font-semibold">
         {heading}
@@ -102,9 +98,7 @@ function Channel({
           different heights, and two gold buttons sitting a line apart reads as
           a layout bug. Pinning both to the bottom of the row aligns them. */}
       <div className="mt-auto pt-8">
-        <a href={ctaHref} className={BUTTON}>
-          {ctaLabel}
-        </a>
+        <CtaButton href={ctaHref}>{ctaLabel}</CtaButton>
 
         {/* The digits are rendered as text rather than hidden behind the verb:
             `sms:` does nothing on most desktops, so a reader on a laptop needs
@@ -184,8 +178,9 @@ export default function InvitePage() {
           </p>
         </header>
 
-        <div className="reveal grid border-t border-hairline pt-12 [animation-delay:560ms] md:grid-cols-2 md:pt-16">
+        <div className="grid border-t border-hairline pt-12 md:grid-cols-2 md:pt-16">
           <Channel
+            id="laboratories"
             label="For laboratories"
             heading="Reserve your lab's spot."
             body="A limited pilot cohort begins with select GLP toxicology labs. Get your studies in queue."
@@ -194,6 +189,7 @@ export default function InvitePage() {
             className="md:pr-16"
           />
           <Channel
+            id="partners"
             label="For partners & investors"
             heading="Start a conversation."
             body="Introductions with the founder, by request."
@@ -207,7 +203,7 @@ export default function InvitePage() {
             plain address for anyone whose browser has no mail client wired up.
             A dead `mailto:` is the one way this page can fail silently, and it
             costs one line to make that impossible. */}
-        <p className="reveal mt-14 text-center text-[15px] text-muted [animation-delay:660ms]">
+        <p className="mt-14 text-center text-[15px] text-muted">
           Both buttons open a message to{" "}
           <a
             href={`mailto:${CONTACT_EMAIL}`}
@@ -216,9 +212,22 @@ export default function InvitePage() {
             {CONTACT_EMAIL}
           </a>
         </p>
+
+        {/* The way back. This page is a teaser and says almost nothing about
+            what the product does; a reader who arrives on a shared link and
+            wants the substance needs somewhere to go that is not the back
+            button. */}
+        <p className="mt-6 text-center text-[15px]">
+          <Link
+            href="/"
+            className="border-b border-hairline pb-0.5 text-accent transition-colors hover:border-accent"
+          >
+            Read what we&apos;re building →
+          </Link>
+        </p>
       </main>
 
-      <footer className="reveal mt-16 border-t border-hairline pt-10 text-center text-[14px] text-muted [animation-delay:760ms] md:mt-24">
+      <footer className="mt-16 border-t border-hairline pt-10 text-center text-[14px] text-muted md:mt-24">
         <p className="font-label text-[13px] tracking-[0.25em] text-ink uppercase">
           Boots Sentinel
         </p>

@@ -1,3 +1,8 @@
+import Link from "next/link"
+
+import { CtaButton } from "@/components/CtaButton"
+import { CONTACT_EMAIL } from "@/lib/site"
+
 // Asymmetric on purpose: more space above the rule than below it, so the
 // hairline reads as introducing the section beneath rather than floating in
 // the gap between two. Both values stay tied to the 88px backdrop grid.
@@ -51,6 +56,22 @@ export default function Page() {
         <p className="mt-8 text-[19px] leading-[1.55] text-pretty">
           Capture and check study work at the point of action — at the bench,
           before it becomes a permanent record.
+        </p>
+
+        {/* The buttons that matter live in Contact, at the foot of a page
+            around 2900px tall — a reader who is convinced by the first screen
+            should not have to read to the end to act on it. Deliberately a
+            text link and not a second pair of buttons: the page's job is still
+            to be read, and a gold button under the first paragraph would turn
+            it into a landing page. No fragment, so the reader picks their own
+            column rather than being sorted before they have said anything. */}
+        <p className="mt-8">
+          <Link
+            href="/invite"
+            className="border-b border-hairline pb-0.5 text-accent transition-colors hover:border-accent"
+          >
+            Request early access →
+          </Link>
         </p>
 
         <section className={SECTION}>
@@ -138,12 +159,27 @@ export default function Page() {
             studies and this maps to problems you have, we would like to hear
             from you.
           </p>
-          <p className="mt-7">
+          {/* Two intents, two destinations. Each label is the exact heading of
+              the column it lands on, so the button and the page agree word for
+              word — a CTA that renames its destination makes the reader think
+              they clicked the wrong thing. */}
+          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
+            <CtaButton href="/invite#laboratories">
+              Reserve your lab&apos;s spot
+            </CtaButton>
+            <CtaButton href="/invite#partners">Start a conversation</CtaButton>
+          </div>
+
+          {/* Kept below the buttons rather than replaced by them. A Study
+              Director who would rather write a real email than click through
+              a funnel is exactly the reader this page is for. */}
+          <p className="mt-7 text-[15px] text-muted">
+            Or write directly:{" "}
             <a
-              href="mailto:damara@bootsagentai.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="border-b border-hairline pb-0.5 text-accent transition-colors hover:border-accent"
             >
-              damara@bootsagentai.com
+              {CONTACT_EMAIL}
             </a>
           </p>
         </section>
