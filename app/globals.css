@@ -94,9 +94,17 @@
   }
 }
 
-/* Staggered reveal, used only on /invite. `both` is load-bearing: without it
-   every element paints at full opacity and then jumps back to hidden when its
-   delay elapses, which is worse than no animation at all. */
+/* Staggered reveal, used only on the /invite hero. `both` is load-bearing:
+   without it every element paints at full opacity and then jumps back to
+   hidden when its delay elapses, which is worse than no animation at all.
+
+   Scoped to the hero deliberately. Anything below it is either off-screen on a
+   cold landing — where the delay buys nothing, because the reader has to
+   scroll to reach it — or the destination of a /invite#laboratories deep link,
+   where a delay means arriving at blank space and waiting for content that is
+   already there. `:target` cannot rescue that case: it does not re-evaluate on
+   Next's client-side hash navigation, so the CTA on / would still land on a
+   fading column. Not animating below the fold fixes both at once. */
 .reveal {
   animation: reveal-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

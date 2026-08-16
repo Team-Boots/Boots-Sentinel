@@ -17,6 +17,13 @@ Route (app)
 Still zero runtime dependencies beyond `next`, `react`, `react-dom`; still no
 `"use client"` anywhere in the tree, no server code, no environment variable.
 
+> **Amended 2026-08-16** (see `site-connection.md`): the tree now imports
+> `next/link`, which is itself a client component, so "no `"use client"`
+> anywhere in the tree" is true of what we author and no longer true of what we
+> import. Measured cost: three chunks, ~6 KB uncompressed. Note also that this
+> site was never "zero client JS" in the first place — App Router ships a
+> ~612 KB uncompressed baseline whether or not anything opts in.
+
 `npm run gate` = lint → typecheck → copy guardrails (27 terms, 0 violations) →
 build. Green.
 
@@ -106,9 +113,9 @@ rule on one page would read as an inconsistency rather than a detail.
 1. **Supabase waitlist**, when volume earns it. The PRD's schema, honeypot, and
    duplicate-as-success UX are still the right design; keep the two subject
    lines as the `audience` discriminator so existing replies can be backfilled.
-2. Decide whether `/invite` ever becomes the root. If the coming-soon framing
-   is meant to lead, the credibility page and this page need one shared
-   navigation story — right now they are two unlinked documents.
+2. ~~Decide whether `/invite` ever becomes the root.~~ Partly settled in
+   `site-connection.md`: the two pages are now linked in both directions, with
+   `/` leading. Whether `/invite` should ever *become* the root is still open.
 3. A dedicated OG image for `/invite`. It currently inherits the root card,
    which is correct but generic for a link shared into a DM.
-4. Nothing links here. If that is not intentional, it needs an entry point.
+4. ~~Nothing links here.~~ Resolved — see `site-connection.md`.
