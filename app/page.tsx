@@ -1,6 +1,7 @@
 import Link from "next/link"
 
 import { CtaButton } from "@/components/CtaButton"
+import { Wordmark } from "@/components/Wordmark"
 import { CONTACT_EMAIL } from "@/lib/site"
 
 // Asymmetric on purpose: more space above the rule than below it, so the
@@ -15,21 +16,8 @@ export default function Page() {
   return (
     <div className="mx-auto max-w-[720px] px-6 py-16 md:py-24">
       <header className="flex items-center gap-4">
-        {/* Decorative: the wordmark beside it already carries the name. */}
-        {/* Plain <img> on purpose. next/image ships client JS and bills an
-            image-optimization unit; this mark is a 14 KB static PNG rendered
-            at 48px. The page is required to ship zero client JS. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/logo.png"
-          alt=""
-          width={48}
-          height={48}
-          className="h-12 w-12 shrink-0"
-        />
-        <span className="font-label text-[13px] tracking-[0.25em] uppercase">
-          Boots Sentinel
-        </span>
+        {/* No href — this is home. */}
+        <Wordmark />
 
         {/* Honest status, not a fake liveness light: the pulse is labelled
             with what it actually means. Remove this whole span to kill the

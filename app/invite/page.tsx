@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CtaButton } from "@/components/CtaButton"
+import { Wordmark } from "@/components/Wordmark"
 import {
   buildMailto,
   CONTACT_EMAIL,
@@ -15,6 +16,18 @@ const DESCRIPTION = "Early access for laboratories, study teams, and partners."
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
+  /**
+   * Indexable, on Damara's call (2026-08-16). This route previously carried
+   * `noindex` on the reasoning that the "You weren't supposed to find this yet"
+   * conceit is undone by a search result, and that a thin page duplicative of
+   * `/` would split the branded query. That trade is hers to make, and reach
+   * won out.
+   *
+   * A canonical tag is now correct and required: with the page indexable,
+   * `/invite` and `/invite#laboratories` must resolve to one URL rather than
+   * competing. The route is also listed in `app/sitemap.ts`.
+   */
+  alternates: { canonical: "/invite" },
   openGraph: {
     type: "website",
     url: "/invite",
@@ -27,20 +40,10 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
   },
-  /**
-   * Unlisted, and not a mistake. The page opens with "You weren't supposed to
-   * find this yet" — a search result undoes that in one line. It is also thin
-   * and largely duplicative of `/`, so indexing it would split the branded
-   * query rather than strengthen it. This route is shared by link, not found.
-   *
-   * `alternates.canonical` is deliberately omitted for the same reason: a
-   * canonical tag is an instruction to an indexer that is being told not to
-   * index. The route is likewise absent from `app/sitemap.ts`.
-   */
   robots: {
-    index: false,
-    follow: false,
-    googleBot: { index: false, follow: false },
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 }
 
@@ -120,8 +123,20 @@ function Channel({
 export default function InvitePage() {
   return (
     <div className="mx-auto max-w-[960px] px-6 pb-16 md:pb-24">
+      {/* The way out. This page opens on a teaser that says almost nothing
+          about the product, so a reader arriving on a shared link needs a
+          route to the page that does — and the top-left mark is the one
+          navigation convention every visitor already knows. The text link
+          below the columns stays as well: this one is "go back", that one is
+          "tell me more", and they are not the same intent. */}
+      <header className="pt-10">
+        <Wordmark href="/" />
+      </header>
+
       <main>
-        <header className="flex min-h-[92svh] flex-col justify-center py-20 text-center">
+        {/* Was `min-h-[92svh]`; trimmed to leave room for the masthead so the
+            hero still resolves to roughly one screen. */}
+        <div className="flex min-h-[78svh] flex-col justify-center py-16 text-center">
           <p className="reveal font-label text-[11px] tracking-[0.3em] text-muted uppercase">
             Restricted access · Controlled document
           </p>
@@ -150,15 +165,22 @@ export default function InvitePage() {
               fill="none"
               className="h-6 w-full max-w-[400px] overflow-visible"
             >
-              {/* `pathLength={1}` normalises the dash maths to a 0–1 range, so
-                  the geometry below can be retuned without also retuning the
-                  keyframes in globals.css. */}
+              {/* No `pathLength`, and no `vector-effect` on the dashed path.
+                  Both were here, and the combination is the one thing on this
+                  page that cannot be trusted across engines: `pathLength`
+                  normalisation of `stroke-dasharray` is applied inconsistently
+                  outside Blink, and `non-scaling-stroke` compounds it by moving
+                  stroke geometry into screen space. Between them the line can
+                  stall part-drawn. The dash lengths in globals.css are plain
+                  user units measured off this exact `d`, which every engine
+                  agrees on.
+
+                  If `d` changes, remeasure:
+                  154 + √(7²+12²) + √(7²+12²) + 232 = 413.8, rounded to 414. */}
               <path
                 d="M0 17 H154 L161 5 L168 17 H400"
-                pathLength={1}
                 stroke="var(--color-hairline)"
                 strokeWidth={1}
-                vectorEffect="non-scaling-stroke"
                 className="trace-line"
               />
               <circle
@@ -167,7 +189,6 @@ export default function InvitePage() {
                 r={3.5}
                 stroke="var(--color-accent)"
                 strokeWidth={1}
-                vectorEffect="non-scaling-stroke"
                 className="trace-ring"
               />
             </svg>
@@ -176,7 +197,7 @@ export default function InvitePage() {
           <p className="reveal mt-10 font-display text-[19px] italic text-muted [animation-delay:420ms]">
             Early access for laboratories, study teams, and partners.
           </p>
-        </header>
+        </div>
 
         <div className="grid border-t border-hairline pt-12 md:grid-cols-2 md:pt-16">
           <Channel

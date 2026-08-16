@@ -123,9 +123,19 @@
 /* Signature motif under the /invite headline. A flat trace runs left to right,
    throws one upward deviation, and takes a gold ring on it. Draws once, never
    loops — a looping deviation would read as an alarm that nobody clears. */
+/* 414 = the geometric length of the trace path in viewBox user units. It was
+   previously `1`, paired with `pathLength="1"` on the path to normalise the
+   dash maths — elegant, and not portable: outside Blink that normalisation is
+   applied to `stroke-dasharray` inconsistently, and the path also carried
+   `vector-effect: non-scaling-stroke`, which moves stroke geometry into screen
+   space and compounds it. The reported symptom was a line that stalls
+   part-drawn. Literal user units are what every engine agrees on.
+
+   The dash is the full path length and the offset slides it into view, so the
+   drawn fraction tracks the offset linearly. Remeasure both if `d` changes. */
 .trace-line {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-dasharray: 414;
+  stroke-dashoffset: 414;
   animation: trace-draw 2.4s linear 0.7s forwards;
 }
 
@@ -166,6 +176,7 @@
 
   .trace-line {
     stroke-dashoffset: 0;
+    stroke-dasharray: none;
   }
 
   .trace-ring {

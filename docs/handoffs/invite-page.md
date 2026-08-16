@@ -47,13 +47,13 @@ lands; only where it is written down does.
 
 ## Decisions worth knowing
 
-**The page is `noindex, nofollow` and absent from the sitemap.** It opens with
-"You weren't supposed to find this yet" — a search result undoes that in one
-line. It is also thin and largely duplicative of `/`, so indexing it would
-split the branded query rather than strengthen it. It is shared by link, not
-found. `alternates.canonical` is deliberately omitted for the same reason: a
-canonical tag is an instruction to an indexer that has been told not to index.
-Nothing on `/` links to it.
+**~~The page is `noindex, nofollow` and absent from the sitemap.~~ REVERSED
+2026-08-16 — see `findable-and-trace.md`.** The original reasoning: the page
+opens with "You weren't supposed to find this yet", which a search result
+undoes in one line, and it is thin enough that indexing it would split the
+branded query rather than strengthen it. Damara chose reach over the conceit.
+It is now `index, follow`, carries a canonical tag, and is listed in the
+sitemap.
 
 **`buildMailto()` percent-encodes spaces.** `URLSearchParams` renders a space
 as `+`, which is correct for a form body and wrong in a `mailto:` — RFC 6068
@@ -87,10 +87,14 @@ for 1.8s and then popped — motion removed, content withheld. Verified in
 Chromium with reduced motion forced: `document.getAnimations().length === 0` on
 first paint, trace fully drawn, ring visible, every `.reveal` at opacity 1.
 
-**`pathLength={1}` on the trace path** normalises the dash maths to a 0–1
-range, so the SVG geometry can be retuned without also retuning the keyframes
-in `globals.css`. The ring's 1.8s delay is derived: the blip sits ~40% along
-the path, and 0.7s + (2.4s × 0.4) ≈ 1.66s. Move the blip, move the delay.
+**~~`pathLength={1}` on the trace path~~ REVERSED 2026-08-16 — see
+`findable-and-trace.md`.** It normalised the dash maths to a 0–1 range so the
+geometry could be retuned without touching the keyframes. Elegant, and not
+portable: paired with `vector-effect: non-scaling-stroke` it produced a line
+that stalls part-drawn outside Blink. The dash lengths are now literal user
+units. The ring's 1.8s delay is unchanged and still derived: the blip sits ~40%
+along the path, and 0.7s + (2.4s × 0.4) ≈ 1.66s. Move the blip, move the
+delay.
 
 **One gold, still.** `#EBBA7F` from the existing token. The PRD's `#D4A840`
 stays retired — the reasoning in the credibility-page handoff has not changed.
@@ -107,6 +111,7 @@ rule on one page would read as an inconsistency rather than a detail.
 - Rendered `mailto:` hrefs decode to the intended subject and body, `%20` for
   spaces and `%0A` for newlines.
 - `<meta name="robots" content="noindex, nofollow">` present in the HTML.
+  *(No longer true as of 2026-08-16 — the page is now `index, follow`.)*
 
 ## Follow-ups (not this phase)
 
