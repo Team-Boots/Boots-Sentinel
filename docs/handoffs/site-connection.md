@@ -75,11 +75,11 @@ long finished playing to an empty room. Both failure modes disappear, and the
 **`scroll-mt-16` on both columns** so a fragment link lands with the column
 heading clear of the viewport edge instead of jammed against it.
 
-**`/invite` stays `noindex` and out of the sitemap.** Being linked from an
-indexed page does not change the reasoning — the page is still thin and still
-duplicative of `/`, so indexing it would split the branded query. It is now
-reachable by a human in one click, which is what it needed; being reachable by
-a crawler was never the goal.
+**~~`/invite` stays `noindex` and out of the sitemap.~~ REVERSED 2026-08-16 —
+see `findable-and-trace.md`.** The argument here was that being linked from an
+indexed page does not change that the page is thin and duplicative of `/`.
+Damara's call went the other way: findable beats the conceit. Sitemap priority
+0.8 against the root's 1.0 keeps `/` winning the branded query.
 
 ## Verified
 
