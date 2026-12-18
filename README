@@ -1,6 +1,6 @@
 # Boots Sentinel
 
-**Boots On The Ground AI — Founder, AI Applied Software Engineer · 25 years experience building enterprise agentic AI systems**
+Boots On The Ground AI — Founder, AI Applied Software Engineer · 25 years experience building enterprise agentic AI systems
 
 [bootsagentai.com](https://bootsagentai.com) (https://bootssentinel.com)
 
@@ -10,15 +10,12 @@ Boots #1 Rule: **build the system that judges the agent, watches it, stops it, a
 
 Boots Sentinel is an AI-native Digital Research Execution Platform for GLP preclinical studies—an agentic system that captures, checks, and drafts study work at the point of action, co-developed and validated in a working toxicology lab, designed operator-first for the small and mid-sized labs that the incumbents price out and slow down. Boots Sentinel wins on the depth of its agentic execution and operator-first UX, capturing and checking work directly at the vivarium bench before it ever becomes a permanent, out-of-compliance database record.
 
-## The Preclinical Data Problem
+# The Preclinical Data Problem
 Preclinical toxicology, safety pharmacology, and ADME studies are severely bottlenecked by antiquated data collection and manual quality control workflows.  Manual Entry & Transcription Errors: Technicians at the bench or inside sterile vivariums must constantly toggle between animal handling and manual keyboard entry, resulting in a high rate of transcription errors.
 
 - In a GLP environment, a single transcription error is highly disruptive, costing $50 to $100 and consuming over 20 minutes to correct per event.  Reactive Deviation Identification: Protocol deviations (e.g., blood draws performed outside the required window or formulation stability window overruns) are typically discovered weeks after study completion during manual Quality Assurance Unit (QAU) retrospective audits. 
-
 - This lag forces expensive, late-stage study re-runs or exposes the sponsor to critical regulatory compliance findings. The SEND Submission Bottleneck: Translating raw laboratory data into highly rigid, CDISC SEND-compliant datasets is a major operational chokepoint, routinely taking several weeks of manual spreadsheet mapping and terminology translation.
-
 - Failing to compile these datasets perfectly triggers immediate Refuse-to-File (RTF) actions from the FDA, stalling drug development timelines.
-
 - Burdensome Study Audits: Preparing for regulatory inspections under legacy or hybrid paper systems is extremely labor-intensive, requiring QA teams to spend weeks manually pulling physical binders, balance logs, and training records.
 
 ----
